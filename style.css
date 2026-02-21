@@ -1,0 +1,140 @@
+:root {
+    --bg-color: #0d1b2a;
+    --primary-red: #c0392b;
+    --primary-green: #27ae60;
+    --gold: #f39c12;
+    --white: #ecf0f1;
+    --card-bg: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: radial-gradient(circle at top, #1b263b, #0d1b2a);
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    margin: 2rem 0;
+    font-family: 'Mountains of Christmas', cursive;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+/* Card Styles */
+.card-scene {
+    width: 100%;
+    aspect-ratio: 1/1;
+    perspective: 1000px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Front of the card (Numbers) */
+.card-front {
+    background: linear-gradient(135deg, var(--primary-red), #922b21);
+    border: 2px solid var(--gold);
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-scene:hover .card:not(.is-flipped) .card-front {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+    background: linear-gradient(135deg, #d35400, var(--primary-red));
+}
+
+/* Back of the card (Images) */
+.card-back {
+    background-color: var(--white);
+    transform: rotateY(180deg);
+    border: 2px solid var(--gold);
+}
+
+.card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* changed from cover to contain to fit generated image styles better */
+    padding: 8px;
+    /* Added padding to frame the images nicely */
+}
+
+/* Specific styling for Horror to make it pop */
+.card.is-horror .card-back {
+    border-color: #8e44ad;
+    background: radial-gradient(circle, #34495e, #111);
+}
+
+.card.is-horror .card-back img {
+    padding: 0;
+    /* Let horror take full space */
+    object-fit: cover;
+}
